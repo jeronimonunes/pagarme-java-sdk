@@ -5,42 +5,27 @@
 
 Pagarme API
 
+This is an unofficial fork of the [Pagar.me Java SDK](https://github.com/pagarme/pagarme-java-sdk). It is not affiliated with or endorsed by Pagar.me.
+
 ## Installation
 
 Supported Java version is **8+**.
-
-### 1. Install the library
-
-Clone this repository and install the library into your local Maven repository:
-
-```
-mvn install -Dmaven.test.skip=true
-```
-
-### 2. Add the dependency to your project
-
-Use the version declared in this repository's `pom.xml`.
 
 **Maven** (`pom.xml`):
 
 ```xml
 <dependency>
-  <groupId>PagarmeApiSDKLib</groupId>
+  <groupId>io.github.jeronimonunes</groupId>
   <artifactId>pagarme-api-sdklib</artifactId>
-  <version>7.0.5-SNAPSHOT</version>
+  <version>7.0.7</version>
 </dependency>
 ```
 
-**Gradle** (`build.gradle`), with `mavenLocal()` among your repositories:
+**Gradle** (`build.gradle`), with `mavenCentral()` among your repositories:
 
 ```groovy
-repositories {
-    mavenLocal()
-    mavenCentral()
-}
-
 dependencies {
-    implementation 'PagarmeApiSDKLib:pagarme-api-sdklib:7.0.5-SNAPSHOT'
+    implementation 'io.github.jeronimonunes:pagarme-api-sdklib:7.0.7'
 }
 ```
 

@@ -8,7 +8,7 @@ A fork of Pagar.me's official Java SDK (`me.pagar.api`, Pagar.me Core API v5 at 
 
 Fork-specific changes so far:
 - `ApiHelper.getBase64EncodedCredentials` overrides the `CoreHelper` version to treat null username/password as `""`. Pagar.me secret keys are used as the Basic-auth username with an empty password, which the upstream helper rejected. `BasicAuthManager` depends on this override.
-- `pom.xml` adds `maven-release-plugin` (tags `v<version>`, `pushChanges=false`) and `distributionManagement` pointing to the private Nexus (`nexus-abm`, `https://nexus.abmpecas.com/...`).
+- `pom.xml` uses the `io.github.jeronimonunes` groupId and adds `maven-release-plugin` (tags `v<version>`, `pushChanges=false`) and a `release` profile that signs the artifacts with GPG and uploads them to Maven Central. Keep the Java packages as `me.pagar.api`.
 
 ## Build
 
@@ -17,9 +17,10 @@ Java 8+ (enforced by `maven-enforcer-plugin`). The project has no tests (there i
 ```
 mvn compile
 mvn install -Dmaven.test.skip=true                              # install to local repo (from README)
-mvn deploy                                                      # publish to nexus-abm (needs credentials in ~/.m2/settings.xml)
-mvn release:prepare release:perform                             # versioned release; tags are not pushed automatically
+mvn release:prepare release:perform                             # sign and upload to Maven Central; needs GPG and the `central` server in ~/.m2/settings.xml
 ```
+
+Uploads are not published automatically (`autoPublish=false`): review and publish them at https://central.sonatype.com. Published versions can never be changed or deleted. Commits and tags are not pushed automatically.
 
 `versions-maven-plugin` references `version-rules.xml`, which isn't in the repo, so `versions:*` goals will fail unless you create that file.
 

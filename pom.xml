@@ -6,11 +6,26 @@
 
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>PagarmeApiSDKLib</groupId>
+  <groupId>io.github.jeronimonunes</groupId>
   <artifactId>pagarme-api-sdklib</artifactId>
-  <version>7.0.5</version>
+  <version>7.0.7-SNAPSHOT</version>
   <packaging>jar</packaging>
-  <name>PagarmeApiSDKLib</name>
+  <name>Pagar.me API SDK (unofficial fork)</name>
+  <description>Unofficial fork of the Pagar.me Java SDK for the Core API v5. Not affiliated with or endorsed by Pagar.me.</description>
+  <url>https://github.com/jeronimonunes/pagarme-java-sdk</url>
+  <developers>
+    <developer>
+      <id>jeronimonunes</id>
+      <name>Jerônimo Nunes Rocha</name>
+      <url>https://github.com/jeronimonunes</url>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/jeronimonunes/pagarme-java-sdk.git</connection>
+    <developerConnection>scm:git:git@github.com:jeronimonunes/pagarme-java-sdk.git</developerConnection>
+    <url>https://github.com/jeronimonunes/pagarme-java-sdk</url>
+    <tag>HEAD</tag>
+  </scm>
   <properties>
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
@@ -148,6 +163,7 @@
         <configuration>
           <tagNameFormat>v@{project.version}</tagNameFormat>
           <pushChanges>false</pushChanges>
+          <releaseProfiles>release</releaseProfiles>
         </configuration>
       </plugin>
     </plugins>
@@ -155,18 +171,42 @@
   <licenses>
     <license>
       <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
       <distribution>repo</distribution>
     </license>
   </licenses>
 
-  <distributionManagement>
-    <repository>
-      <id>nexus-abm</id>
-      <url>https://nexus.abmpecas.com/repository/maven-releases/</url>
-    </repository>
-    <snapshotRepository>
-      <id>nexus-abm</id>
-      <url>https://nexus.abmpecas.com/repository/maven-snapshots/</url>
-    </snapshotRepository>
-  </distributionManagement>
+  <profiles>
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.8</version>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.12.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>false</autoPublish>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
